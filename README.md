@@ -1,6 +1,6 @@
 # AJAZZ Control (Unofficial)
 
-Control an AK820 Max Ultra keyboard and AJ139 V2 MC mouse from one Windows app. Adjust rapid trigger, change DPI, sync lighting and save profiles locally. For other models, search the AJAZZ driver catalog by product code.
+AJAZZ Control brings AJAZZ keyboards, mice, headsets and other accessories together in one Windows app. Find a connected device or search the catalog by model or product code. Depending on the device, you can adjust settings in the app, open a web panel or download a driver.
 
 **[Download the Windows x64 beta](https://github.com/Hesennuri/ajazz-control/releases/tag/v1.0.0-beta)** · [Safety and privacy](SECURITY.md) · [Source license](LICENSE)
 
@@ -11,14 +11,22 @@ Control an AK820 Max Ultra keyboard and AJ139 V2 MC mouse from one Windows app. 
 1. Use Windows 10 or 11 x64 with .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. Download the Windows ZIP and its SHA-256 file from the same release. Check the ZIP with PowerShell before extracting it. The executable is unsigned.
 3. Extract the whole ZIP into its own folder. Close other device utilities and older copies before starting AjazzControl.exe. Administrator access is unnecessary.
-4. Plug in the keyboard over USB and connect the mouse receiver. Check your exact model and firmware before writing settings. Save a profile under Overview first.
+4. Connect your accessory and look under **My devices → HID devices**. Select **Refresh** if you connected it after launch.
 5. Choose your language from the globe menu. The interface supports Azerbaijani, Turkish, English, Simplified Chinese, Hindi, Spanish, Arabic and French.
 
 ~~~powershell
 Get-FileHash .\AJAZZ-Control-v1.0.0-beta-win-x64.zip -Algorithm SHA256
 ~~~
 
+## Find your accessory
+
+- **Connected devices.** The app scans Windows HID devices on startup. It shows device names and USB IDs and suggests possible models when it can. The two cards at the top are fixed shortcuts for built-in controls. They appear even when those devices are unplugged.
+- **Manual search.** Open **Drivers** and enter the model or product code. Filter by device type, check the exact variant and connection, and star matching entries for later. You can search before connecting a device.
+- **Setup.** Choose **Configure** for built-in settings or **Find driver** to look up a web panel or download. The app does not automatically launch external panels or install drivers. For headsets and microphones, check **Audio** for active Windows endpoints.
+
 ## Compatibility
+
+The app attempts to connect automatically to the two models with built-in controls listed below. Check your model and firmware and save a profile under **Overview** before editing settings.
 
 | Device | Connection | Features and limits |
 | --- | --- | --- |
