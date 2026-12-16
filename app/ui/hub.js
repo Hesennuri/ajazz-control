@@ -1,4 +1,5 @@
 const icons = {
+ system:'M3 4h18v13H3z M12 17v4 M7 21h10',
  home:'M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z',
  drivers:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
  audio:'M3 17v-5a9 9 0 0 1 18 0v5M3 13h4v7H5q-2 0-2-3M21 13h-4v7h2q2 0 2-3',
@@ -40,6 +41,8 @@ const fold=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 let drivers=[]
 const saved=new Set(JSON.parse(localStorage.savedDrivers||'[]'))
 function browse(model=''){
+  assigning=null
+  $('#targetDevice').hidden=true
   showTab('drivers')
   $('#query').value=model
   $('#kind').value=$('#type').value=''
@@ -70,43 +73,18 @@ function renderDrivers(){
     pin.className='pin'
     pin.title=saved.has(d.key)?'Seçilmişlərdən çıxar':'Seçilmişlərə əlavə et'
     pin.setAttribute('aria-label',pin.title+' · '+d.name)
-    const open=action(web?'Paneli aç':'Endir',async()=>{
-      try { await rpc('openDriver',{index:d.index}) }
-      catch(e){toast(e.message,'err')}
-    })
-    open.title=d.url
-    row.append(pin,body,open)
+    const added=manualKeys.has(d.key) && (!assigning||assigned[assigning]===d.key)
+    const add=action(added?'Əlavə edilib':'Əlavə et',()=>saveDevice(d, true))
+    add.disabled=added
+    row.append(pin,body,add,driverAction(d))
     root.append(row)
   }
 }
 for(const id of ['#type','#kind','#query']) $(id).oninput=renderDrivers
-fetch('drivers.json').then(r=>r.json()).then(rows=>{
+const catalogReady=fetch('drivers.json').then(r=>r.json()).then(rows=>{
   drivers=rows.map((d,index)=>({...d,index,search:fold(d.name),key:d.name+'|'+d.url}))
-  renderDrivers()
-}).catch(()=>$('#total').textContent='Kataloq açılmadı')
+}).catch(()=>{ $('#total').textContent='Kataloq açılmadı' })
 const modelHints=fetch('models.json').then(r=>r.json()).catch(()=>({}))
-async function scanDevices(){
-  const root=$('#found')
-  try {
-    const [rows,hints]=await Promise.all([rpc('devices'),modelHints])
-    root.replaceChildren()
-    if(!rows.length) root.append(part('p','HID cihazı tapılmadı'))
-    for(const d of rows){
-      const row=part('div','','entry')
-      const tab={'0C45:8033':'magnetic','A8A5:2255':'mouse'}[d.key]
-      const model=(d.name||'').match(/(?:AKP?|AJ|MK|AH[MW]|ALUX|T|NK|NJ)\d{2,4}/i)?.[0]||''
-      const choices=hints[d.key]||[]
-      const label=part('span',d.name||d.maker||'HID','entryText')
-      if(!tab && choices.length) label.append(part('small','Mümkün model · '+choices.join(' / ')))
-      row.append(part('kbd',d.key),label,
-        action(tab?'Tənzimlə':'Sürücü tap',()=>tab?showTab(tab):browse(model || (choices.length===1?choices[0]:''))))
-      root.append(row)
-    }
-  } catch(e){root.textContent=e.message}
-}
-$('#scan').onclick=scanDevices
-scanDevices()
-
 async function readAudio(){
   const root=$('#endpoints')
   try {
@@ -183,4 +161,6 @@ async function readInputs(){
   }catch(e){root.textContent=e.message}
 }
 readInputs()
+
+
 

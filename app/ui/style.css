@@ -483,3 +483,39 @@ small,.heading p,#results p { color:var(--muted); font-size:13px }
   @keyframes sync-pulse { 50% { opacity:.08 } }
 }
 
+
+[hidden] { display:none!important }
+#btnReconnect[hidden]+#theme { grid-column:1/-1 }
+.nav-item:nth-child(4){margin:0}
+.device-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+#connected { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#connected .identity { min-width:0; flex:1; overflow-wrap:anywhere }
+#connected .product-info {flex-wrap:wrap}
+#connected .configure {border:0;background:transparent;padding-inline:0}
+#connected .product:focus-within { border-color:var(--accent) }
+#connected .product:only-child {grid-column:1/-1; flex-direction:row;align-items:stretch}
+#connected .product:only-child .studio {width:46%;height:clamp(156px,16vw,232px)}
+#connected .product:only-child .product-info {padding:24px}
+#manual h2 { font-size:18px;font-weight:600;margin:24px 0 12px }
+#manualList {border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+#scanState { padding:12px 0; color:var(--muted) }
+#welcome {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  min-height:clamp(360px,66vh,620px); padding:32px; text-align:center;
+}
+.plug { width:144px;color:var(--text); margin-bottom:20px }
+#welcome h2 { margin:0; font-size:24px; font-weight:600 }
+#welcome p { font-size:14px; color:var(--muted); margin:12px 0 24px; max-width:460px; line-height:1.6 }
+#lookup { width:min(100%,460px); display:flex; gap:8px }
+#homeQuery { flex:1;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit }
+#lookup .btn {padding:12px 24px}
+#allModels { margin-top:12px; border:0; color:var(--accent); font-weight:600 }
+#allModels:hover { background:var(--soft) }
+#results .entry { gap:12px }
+#results .entry .btn {min-width:80px}
+#results .entry .btn:disabled {opacity:1;color:var(--muted)}
+@media(max-height:760px){.sidebar .nav-item {min-height:28px;padding-block:5px}}
+
+#targetDevice { color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere }
+#connected .pick-name{font-size:16px}

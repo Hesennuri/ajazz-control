@@ -281,3 +281,16 @@ const uiStrings = {
   "Düymələr susmaya qaytarıldı": ["Default buttons restored","Varsayılan tuşlar geri yüklendi","已恢复默认按键","डिफ़ॉल्ट बटन बहाल","Botones restablecidos","تمت استعادة الأزرار الافتراضية","Boutons réinitialisés"],
   "Gecə rejimi: zəif sabit işıq": ["Night mode · dim steady light","Gece modu · loş sabit ışık","夜间模式 · 微亮常亮","रात्रि मोड · हल्की स्थिर रोशनी","Modo nocturno · luz tenue fija","الوضع الليلي · ضوء خافت ثابت","Mode nuit · lumière faible fixe"]
 }
+Object.assign(uiStrings,{
+  "Cihazlar axtarılır…":["Looking for devices…","Cihazlar aranıyor…","正在查找设备…","डिवाइस खोज रहे हैं…","Buscando dispositivos…","جارٍ البحث عن الأجهزة…","Recherche des appareils…"],
+  "AJAZZ cihazını qoş":["Connect your AJAZZ device","AJAZZ cihazını bağla","连接 AJAZZ 设备","अपना AJAZZ डिवाइस जोड़ें","Conecta tu dispositivo AJAZZ","وصّل جهاز AJAZZ","Connectez votre appareil AJAZZ"],
+  "Cihazı və ya USB qəbuledicisini qoş. Model görünmürsə, aşağıda axtar.":["Plug in the device or its USB receiver. If your model doesn’t appear, search below.","Cihazı veya USB alıcısını tak. Model görünmezse aşağıda ara.","请插入设备或 USB 接收器。若未显示，请在下方搜索。","डिवाइस या उसका USB रिसीवर लगाएँ। मॉडल न दिखे तो नीचे खोजें।","Conecta el dispositivo o su receptor USB. Si no aparece, búscalo abajo.","وصّل الجهاز أو مستقبل USB الخاص به. إذا لم يظهر طرازك فابحث عنه أدناه.","Branchez l’appareil ou son récepteur USB. Si votre modèle ne s’affiche pas, recherchez-le ci-dessous."],
+  "Cihaz əlavə et":["Add device","Cihaz ekle","添加设备","डिवाइस जोड़ें","Añadir dispositivo","إضافة جهاز","Ajouter un appareil"],
+  "Axtar":["Search","Ara","搜索","खोजें","Buscar","بحث","Rechercher"],
+  "Bütün modellərə bax":["Browse all models","Tüm modellere göz at","浏览所有型号","सभी मॉडल देखें","Ver todos los modelos","عرض جميع الطرازات","Voir tous les modèles"],
+  "Əl ilə seçilib":["Selected manually","Elle seçildi","手动选择","मैन्युअल चयन","Selección manual","اختير يدويًا","Choisi manuellement"],
+  "Əl ilə əlavə edilənlər":["Manually added","Elle eklenenler","手动添加","मैन्युअल रूप से जोड़े गए","Añadidos manualmente","أضيفت يدويًا","Ajouts manuels"],
+  "Siyahıdan çıxar":["Remove","Listeden çıkar","移除","हटाएँ","Quitar","إزالة","Retirer"],
+  "Əlavə edilib":["Added","Eklendi","已添加","जोड़ दिया गया","Añadido","تمت الإضافة","Ajouté"],
+  "Axtarış alınmadı. Yenidən yoxla.":["Scan failed. Try again.","Tarama başarısız. Tekrar dene.","扫描失败，请重试。","स्कैन विफल। फिर प्रयास करें।","Error al buscar. Vuelve a intentarlo.","فشل البحث. حاول مرة أخرى.","Échec de la recherche. Réessayez."]
+})

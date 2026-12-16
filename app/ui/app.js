@@ -114,12 +114,17 @@ const mmToSlider = v => Math.round((Number(v) || 0) * 100);
 /* ------------------------- tabs ------------------------- */
 function showTab(name) {
   const nav = $('.nav-item[data-tab="' + name + '"]');
-  if (!nav || !$('#tab-' + name)) return false;
+  if (!nav || nav.hidden || !$('#tab-' + name)) return false;
   $$('.nav-item').forEach(b => b.classList.remove('active'));
   nav.classList.add('active');
   $$('.tab').forEach(t => t.classList.remove('active'));
   $('#tab-' + name).classList.add('active');
   if (name === 'audio' && typeof readAudio === 'function') readAudio();
+  if (name !== 'drivers' && !$('#targetDevice').hidden) {
+    assigning=null;
+    $('#targetDevice').hidden=true;
+    renderDrivers();
+  }
   if (name === 'macros') maybeLoadMacros();
   const main = $('.main');
   if (main) main.scrollTop = 0;
@@ -142,7 +147,7 @@ $$('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => showTab(btn.dataset.tab));
 });
 
-if (location.hash.length > 1) showTab(location.hash.slice(1));
+
 
 /* ------------------------- device ------------------------- */
 async function refreshStatus() {
@@ -249,12 +254,7 @@ function renderInfo() {
   $('#batText').textContent = bat ? bat + '%' : '—';
 }
 
-$('#btnReconnect').addEventListener('click', async () => {
-  const st = await refreshStatus();
-  if (st?.keyboard) await connectAndLoad();
-  if (st?.mouse) await mouseConnectAndLoad();
-  await scanDevices();
-});
+
 
 $$('#profileRow .btn').forEach(b => {
   b.addEventListener('click', async () => {
@@ -1729,7 +1729,7 @@ $('#btnLiveStart').addEventListener('click', startLive);
 $('#btnLiveStop').addEventListener('click', stopLive);
 
 /* ------------------------- boot ------------------------- */
-(async function boot() {
+const appReady = (async function boot() {
   loadSyncPrefs();
   $('#vSyncBright').textContent = $('#syncBright').value;
   $$('#syncModeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.sm === syncMode));
@@ -1744,11 +1744,8 @@ $('#btnLiveStop').addEventListener('click', stopLive);
   renderMacroSlots();
   renderMacroSteps();
 
-  const st = await refreshStatus();
-  if (st && st.keyboard) await connectAndLoad();
-
-
-  if (st && st.mouse) await mouseConnectAndLoad();
   await refreshProfiles();
 })();
+
+
 

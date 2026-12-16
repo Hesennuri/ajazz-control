@@ -13,7 +13,7 @@
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar">
     <div class="brand"><img src="img/panel-mark.svg" alt=""><div>AJAZZ Control<small>Unofficial · Beta</small></div></div>
-    <div class="dev-card" id="devCard">
+    <div class="dev-card" hidden id="devCard">
       <div class="dev-head">
         <span class="dot" id="devDot"></span>
         <span id="devName">Klaviatura axtarılır…</span>
@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <div class="dev-card" id="msCard">
+    <div class="dev-card" hidden id="msCard">
       <div class="dev-head">
         <span class="dot" id="msDot"></span>
         <span id="msName">Siçan axtarılır…</span>
@@ -40,15 +40,16 @@
     <nav class="nav">
       <button class="nav-item active" data-tab="home"><span></span> Cihazlarım</button>
       <button class="nav-item" data-tab="drivers">Sürücülər</button>
+      <button class="nav-item" data-tab="system">Windows ayarları</button>
       <button class="nav-item" data-tab="audio">Səs</button>
-      <button class="nav-item" data-tab="sync"><span>⇄</span> Birgə RGB</button>
-      <button class="nav-item" data-tab="lighting"><span>✦</span> İşıqlandırma</button>
-      <button class="nav-item" data-tab="magnetic"><span>⇕</span> Maqnit açarlar</button>
-      <button class="nav-item" data-tab="mouse"><span>◑</span> Siçan</button>
-      <button class="nav-item" data-tab="macros"><span>⌘</span> Makrolar</button>
-      <button class="nav-item" data-tab="overview"><span>▣</span> İcmal</button>
-      <button class="nav-item" data-tab="settings"><span>⚙</span> Parametrlər</button>
-      <button class="nav-item" data-tab="test"><span>◎</span> Test</button>
+      <button class="nav-item" hidden data-tab="sync"><span>⇄</span> Birgə RGB</button>
+      <button class="nav-item" hidden data-tab="lighting"><span>✦</span> İşıqlandırma</button>
+      <button class="nav-item" hidden data-tab="magnetic"><span>⇕</span> Maqnit açarlar</button>
+      <button class="nav-item" hidden data-tab="mouse"><span>◑</span> Siçan</button>
+      <button class="nav-item" hidden data-tab="macros"><span>⌘</span> Makrolar</button>
+      <button class="nav-item" hidden data-tab="overview"><span>▣</span> İcmal</button>
+      <button class="nav-item" hidden data-tab="settings"><span>⚙</span> Parametrlər</button>
+      <button class="nav-item" hidden data-tab="test"><span>◎</span> Test</button>
     </nav>
 
     <div class="sidebar-foot">
@@ -60,7 +61,7 @@
           <option value="ar">العربية</option><option value="fr">Français</option>
         </select>
       </label>
-      <button class="btn ghost small" id="btnReconnect">Yenidən qoş</button>
+      <button class="btn ghost small" hidden id="btnReconnect">Yenidən qoş</button>
       <button class="btn ghost" id="theme"></button>
     </div>
   </aside>
@@ -71,27 +72,25 @@
     <!-- ---------- HOME ---------- -->
     <section class="tab active" id="tab-home">
       <header class="page-head">
-        <div class="heading"><h1>Cihazlarım</h1><button class="btn primary" id="browse">Sürücü tap</button></div></header>
-
-      <div class="picker">
-        <button class="pick-card product" data-goto="magnetic">
-          <div class="studio keys"><img src="img/panel-keys.svg" alt=""></div>
-          <div class="product-info">
-            <div><div class="pick-name" dir="ltr">AK820 Max Ultra</div>
-            <div class="pick-sub">Maqnit klaviatura</div></div>
-            <span class="configure">Tənzimlə</span>
-          </div>
-        </button>
-
-        <button class="pick-card product" data-goto="mouse">
-          <div class="studio pointer"><img src="img/panel-mouse.svg" alt=""></div>
-          <div class="product-info">
-            <div><div class="pick-name" dir="ltr">AJ139 V2 MC</div>
-            <div class="pick-sub">Simsiz oyun siçanı</div></div>
-            <span class="configure">Tənzimlə</span>
-          </div>
-        </button>
-
+        <div class="heading"><h1>Cihazlarım</h1><div class="device-actions">
+          <button class="btn ghost" id="scan">Yenilə</button>
+          <button class="btn primary" id="browse" hidden>Cihaz əlavə et</button>
+        </div></div>
+      </header>
+      <div id="scanState" role="status">Cihazlar axtarılır…</div>
+      <div id="welcome" hidden>
+        <svg class="plug" aria-hidden="true" viewBox="0 0 160 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M5 40h30m90 0h30"/><rect x="35" y="23" width="36" height="34" rx="6" fill="var(--card2)"/>
+          <path d="M71 29h21v22H71M80 35h4m-4 10h4"/><rect x="111" y="19" width="14" height="42" rx="5" fill="var(--card2)"/>
+          <path stroke="var(--accent)" d="M101 7v9m-17-4 6 7m11 45v9m-17-5 6-7"/>
+        </svg>
+        <h2>AJAZZ cihazını qoş</h2>
+        <p>Cihazı və ya USB qəbuledicisini qoş. Model görünmürsə, aşağıda axtar.</p>
+        <form id="lookup"><input id="homeQuery" type="search" placeholder="Model və ya məhsul kodu" aria-label="Model" autocomplete="off"><button class="btn primary">Axtar</button></form>
+        <button class="btn ghost" id="allModels">Bütün modellərə bax</button>
+      </div>
+      <div id="connected" class="picker"></div>
+      <div class="picker" id="pair" hidden>
         <button class="pick-card wide" data-goto="sync">
           <div class="spectrum"></div><div class="pick-body">
             <div class="pick-name">Birgə RGB</div>
@@ -101,13 +100,20 @@
           <div class="pick-go">Aç</div>
         </button>
       </div>
-    <div class="heading inventory"><h2>HID cihazları</h2><button class="btn small" id="scan">Yenilə</button></div>
-    <div id="found"></div>
-    <div class="heading inventory"><h2>Windows ayarları</h2></div>
+      <section id="manual" hidden>
+        <h2>Əl ilə əlavə edilənlər</h2>
+        <div id="manualList"></div>
+      </section>
+    </section>
+    <section class="tab" id="tab-system">
+    <header class="page-head"><h1>Windows ayarları</h1></header>
     <div class="card"><small>Bütün siçan və klaviaturalara tətbiq olunur. Cihazın daxili profili dəyişmir.</small><div id="inputs"></div></div>
+    <div class="heading inventory"><h2>HID cihazları</h2><button class="btn small" id="systemRefresh">Yenilə</button></div>
+    <div id="found"></div>
     </section>
     <section class="tab" id="tab-drivers">
       <header class="page-head"><h1>Sürücülər</h1><p>Etiketdəki tam modeli, bağlantı növünü və versiyanı yoxlayın.</p></header>
+      <div id="targetDevice" hidden dir="auto"></div>
       <div class="filters">
         <input type="search" placeholder="Model və ya məhsul kodu" aria-label="Model" id="query">
         <select id="type" aria-label="Cihaz növü"><option value="">Bütün cihazlar</option><option value="keyboard">Klaviatura</option><option value="mouse">Siçan</option><option value="pad">İdarəetmə paneli</option><option value="audio">Qulaqlıq</option><option value="kit">Dəst</option></select>
@@ -585,6 +591,7 @@
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>
 <script src="hub.js"></script>
+<script src="devices.js"></script>
 <script src="translations.js"></script>
 <script src="language.js"></script>
 </body>
