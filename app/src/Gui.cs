@@ -30,7 +30,7 @@ namespace Ajazz
 
         public MainForm()
         {
-            Text = "AJAZZ Control (Unofficial) · 1.0.0 Beta";
+            Text = "AJAZZ Control (Unofficial) · 1.1.0 Beta";
             Width = 1180;
             Height = 760;
             MinimumSize = new Size(980, 640);
@@ -82,6 +82,17 @@ namespace Ajazz
                     Close();
                 }
             };
+        }
+
+        // Let Windows trigger a fresh inventory when hardware arrives or leaves.
+        protected override void WndProc(ref Message message)
+        {
+            base.WndProc(ref message);
+            const int WM_DEVICECHANGE = 0x0219, DBT_DEVNODES_CHANGED = 7;
+            if (message.Msg != WM_DEVICECHANGE || message.WParam.ToInt32() != DBT_DEVNODES_CHANGED) return;
+            if (_wv == null || _wv.IsDisposed || _wv.CoreWebView2 == null) return;
+            try { _wv.CoreWebView2.PostWebMessageAsString("devicesChanged"); }
+            catch (InvalidOperationException) { } // WebView may be shutting down
         }
 
         void OnWebMessage(object sender, CoreWebView2WebMessageReceivedEventArgs e)
@@ -624,7 +635,7 @@ namespace Ajazz
             foreach (var d in HidApi.Enumerate())
             {
                 if (d.Vid == 0x0C45 && d.Pid == 0x8033 && d.UsagePage == 0xFF68) kbInfo = d;
-                if (d.Vid == 0xA8A5 && d.Pid == 0x2255 && d.UsagePage == 0xFF01) mouseInfo = d;
+                if (d.Vid == 0xA8A5 && d.Pid == 0x2255 && d.UsagePage == 0xFF01 && d.InLen >= 64 && d.OutLen >= 64) mouseInfo = d;
             }
             res["keyboard"] = kbInfo == null ? null : (object)new Dictionary<string, object> {
                 { "key", kbInfo.Key }, { "product", kbInfo.Product }, { "connected", _kb != null } };
