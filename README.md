@@ -2,26 +2,26 @@
 
 AJAZZ Control brings AJAZZ keyboards, mice, headsets and other accessories together in one Windows app. Find a connected device or search the catalog by model or product code. Depending on the device, you can adjust settings in the app, open a web panel or download a driver.
 
-**[Download the Windows x64 beta](https://github.com/Hesennuri/ajazz-control/releases/tag/v1.0.0-beta)** · [Safety and privacy](SECURITY.md) · [Source license](LICENSE)
+**[Windows x64 releases](https://github.com/Hesennuri/ajazz-control/releases)** · [Safety and privacy](SECURITY.md) · [Source license](LICENSE)
 
-![AJAZZ Control device dashboard, preview with simulated devices](docs/dashboard.png)
+![First launch without a recognized device](docs/first-start.png)
 
 ## Getting started
 
 1. Use Windows 10 or 11 x64 with .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. Download the Windows ZIP and its SHA-256 file from the same release. Check the ZIP with PowerShell before extracting it. The executable is unsigned.
 3. Extract the whole ZIP into its own folder. Close other device utilities and older copies before starting AjazzControl.exe. Administrator access is unnecessary.
-4. Connect your accessory and look under **My devices → HID devices**. Select **Refresh** if you connected it after launch.
+4. Connect your accessory and open **My devices**. If no accessory is recognized, search by model or product code.
 5. Choose your language from the globe menu. The interface supports Azerbaijani, Turkish, English, Simplified Chinese, Hindi, Spanish, Arabic and French.
 
 ~~~powershell
-Get-FileHash .\AJAZZ-Control-v1.0.0-beta-win-x64.zip -Algorithm SHA256
+Get-FileHash .\AJAZZ-Control-v1.1.0-beta-win-x64.zip -Algorithm SHA256
 ~~~
 
 ## Find your accessory
 
-- **Connected devices.** The app scans Windows HID devices on startup. It shows device names and USB IDs and suggests possible models when it can. The two cards at the top are fixed shortcuts for built-in controls. They appear even when those devices are unplugged.
-- **Manual search.** Open **Drivers** and enter the model or product code. Filter by device type, check the exact variant and connection, and star matching entries for later. You can search before connecting a device.
+- **Connected devices.** In 1.1.0 beta the home page shows detected accessories and a separate list of manually added entries. The app scans at startup and after Windows reports device changes. Use **Refresh** to retry. Find the full HID list under **Windows settings**.
+- **Manual search.** Open **Drivers** and enter the model or product code. Filter by device type, check the exact variant and connection, then select **Add**. Starting from **Find driver** on a detected device associates the chosen entry with its USB vendor and product ID. Multiple devices with the same IDs share this shortcut. It never enables a new HID protocol. You can search before connecting a device.
 - **Setup.** Choose **Configure** for built-in settings or **Find driver** to look up a web panel or download. The app does not automatically launch external panels or install drivers. For headsets and microphones, check **Audio** for active Windows endpoints.
 
 ## Compatibility
@@ -64,3 +64,4 @@ This is an independent community project. It is not affiliated with, endorsed by
 The project code is available under GPL-3.0-only, without warranty. Microsoft WebView2 components have separate [license terms](notices/WebView2-LICENSE.txt) and [notices](notices/WebView2-NOTICE.txt). External downloads remain subject to their publishers’ terms.
 
 Design guidance from [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
