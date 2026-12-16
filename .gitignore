@@ -1,0 +1,16 @@
+.work/
+.unslop/
+app/bin/
+*.zip
+Original.md
+app/deps/
+app/ui/img/ajazz.png
+app/ui/img/aj139.jpg
+app/ui/img/ak820.jpg
+app/ui/img/mouse.svg
+app/ui/img/keyboard.svg
+dist/
+*.log
+.env*
+*.user
+node_modules/
