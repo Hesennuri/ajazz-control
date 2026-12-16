@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJAZZ Control (Unofficial)</title>
+<script>document.documentElement.dataset.theme=localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand"><img src="img/panel-mark.svg" alt=""><div>AJAZZ Control<small>Unofficial · Beta</small></div></div>
+    <div class="dev-card" id="devCard">
+      <div class="dev-head">
+        <span class="dot" id="devDot"></span>
+        <span id="devName">Klaviatura axtarılır…</span>
+      </div>
+      <div class="dev-meta" id="devMeta">—</div>
+      <div class="battery">
+        <div class="battery-bar"><i id="batFill"></i></div>
+        <span id="batText">—</span>
+      </div>
+    </div>
+
+    <div class="dev-card" id="msCard">
+      <div class="dev-head">
+        <span class="dot" id="msDot"></span>
+        <span id="msName">Siçan axtarılır…</span>
+      </div>
+      <div class="dev-meta" id="msMeta">—</div>
+      <div class="battery">
+        <div class="battery-bar"><i id="msBatFill"></i></div>
+        <span id="msBatText">—</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-tab="home"><span></span> Cihazlarım</button>
+      <button class="nav-item" data-tab="drivers">Sürücülər</button>
+      <button class="nav-item" data-tab="audio">Səs</button>
+      <button class="nav-item" data-tab="sync"><span>⇄</span> Birgə RGB</button>
+      <button class="nav-item" data-tab="lighting"><span>✦</span> İşıqlandırma</button>
+      <button class="nav-item" data-tab="magnetic"><span>⇕</span> Maqnit açarlar</button>
+      <button class="nav-item" data-tab="mouse"><span>◑</span> Siçan</button>
+      <button class="nav-item" data-tab="macros"><span>⌘</span> Makrolar</button>
+      <button class="nav-item" data-tab="overview"><span>▣</span> İcmal</button>
+      <button class="nav-item" data-tab="settings"><span>⚙</span> Parametrlər</button>
+      <button class="nav-item" data-tab="test"><span>◎</span> Test</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <label class="locale"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+        <select id="language" aria-label="Dil" dir="ltr">
+          <option value="az">Azərbaycan dili</option><option value="tr">Türkçe</option>
+          <option value="en">English</option><option value="zh">简体中文</option>
+          <option value="hi">हिन्दी</option><option value="es">Español</option>
+          <option value="ar">العربية</option><option value="fr">Français</option>
+        </select>
+      </label>
+      <button class="btn ghost small" id="btnReconnect">Yenidən qoş</button>
+      <button class="btn ghost" id="theme"></button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- ---------- HOME ---------- -->
+    <section class="tab active" id="tab-home">
+      <header class="page-head">
+        <div class="heading"><h1>Cihazlarım</h1><button class="btn primary" id="browse">Sürücü tap</button></div></header>
+
+      <div class="picker">
+        <button class="pick-card product" data-goto="magnetic">
+          <div class="studio keys"><img src="img/panel-keys.svg" alt=""></div>
+          <div class="product-info">
+            <div><div class="pick-name" dir="ltr">AK820 Max Ultra</div>
+            <div class="pick-sub">Maqnit klaviatura</div></div>
+            <span class="configure">Tənzimlə</span>
+          </div>
+        </button>
+
+        <button class="pick-card product" data-goto="mouse">
+          <div class="studio pointer"><img src="img/panel-mouse.svg" alt=""></div>
+          <div class="product-info">
+            <div><div class="pick-name" dir="ltr">AJ139 V2 MC</div>
+            <div class="pick-sub">Simsiz oyun siçanı</div></div>
+            <span class="configure">Tənzimlə</span>
+          </div>
+        </button>
+
+        <button class="pick-card wide" data-goto="sync">
+          <div class="spectrum"></div><div class="pick-body">
+            <div class="pick-name">Birgə RGB</div>
+            <div class="pick-sub">Klaviatura rəngi və siçanın işıq rejimi</div>
+            
+          </div>
+          <div class="pick-go">Aç</div>
+        </button>
+      </div>
+    <div class="heading inventory"><h2>HID cihazları</h2><button class="btn small" id="scan">Yenilə</button></div>
+    <div id="found"></div>
+    <div class="heading inventory"><h2>Windows ayarları</h2></div>
+    <div class="card"><small>Bütün siçan və klaviaturalara tətbiq olunur. Cihazın daxili profili dəyişmir.</small><div id="inputs"></div></div>
+    </section>
+    <section class="tab" id="tab-drivers">
+      <header class="page-head"><h1>Sürücülər</h1><p>Etiketdəki tam modeli, bağlantı növünü və versiyanı yoxlayın.</p></header>
+      <div class="filters">
+        <input type="search" placeholder="Model və ya məhsul kodu" aria-label="Model" id="query">
+        <select id="type" aria-label="Cihaz növü"><option value="">Bütün cihazlar</option><option value="keyboard">Klaviatura</option><option value="mouse">Siçan</option><option value="pad">İdarəetmə paneli</option><option value="audio">Qulaqlıq</option><option value="kit">Dəst</option></select>
+        <select id="kind" aria-label="Sürücü növü"><option value="">Bütün üsullar</option><option value="web">Veb panel</option><option value="file">Fayl</option><option value="saved">Seçilmişlər</option></select>
+      </div>
+      <div class="heading"><p id="total" aria-live="polite"></p><small>Veb panel ayrıca açılır</small></div>
+      <div id="results"></div>
+    </section>
+    <section class="tab" id="tab-audio">
+      <header class="page-head"><div class="heading"><h1>Səs</h1><button class="btn" id="reloadAudio">Yenilə</button></div>
+      <p>Windows-da aktiv qulaqlıq, dinamik və mikrofonların səs səviyyəsi</p></header>
+      <div id="endpoints"></div>
+    </section>
+    <!-- ---------- SYNC ---------- -->
+    <section class="tab" id="tab-sync">
+      <header class="page-head">
+        <h1>Birgə RGB</h1>
+        <p>Klaviaturanın rəngini və siçanın işıq rejimini seçin</p>
+      </header>
+
+      <div class="grid two">
+        <div class="card">
+          <h2><label for="syncColor">Rəng</label></h2>
+          <div class="row">
+            <input type="color" id="syncColor" value="#7b5cff">
+            <div class="swatches" id="syncSwatches"></div>
+          </div>
+
+          <label class="lbl">Rejim</label>
+          <div class="seg" id="syncModeSeg">
+            <button class="seg-btn active" data-sm="steady">Sabit</button>
+            <button class="seg-btn" data-sm="breath">Nəfəs</button>
+          </div>
+
+          <label class="lbl">Parlaqlıq <b id="vSyncBright">5</b></label>
+          <input type="range" id="syncBright" min="1" max="6" value="5">
+
+          <div class="row" style="margin-top:18px">
+            <button class="btn primary" id="btnSyncApply">Hər ikisinə tətbiq et</button>
+            <button class="btn ghost" id="btnSyncOff">Söndür</button>
+          </div>
+          <div class="muted tiny" id="syncNote">—</div>
+
+          <div class="note-box" style="margin-top:14px">
+            AJ139 V2 MC yalnız sönük, sabit və nəfəs rejimlərini dəstəkləyir. Rəng dəyişmir.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Önizləmə</h2>
+          <div class="studio sync-preview">
+            <div class="sync-board">
+              <img src="img/panel-keys.svg" alt="AK820 Max Ultra">
+              <svg id="syncKeys" viewBox="0 0 480 480" aria-hidden="true"></svg>
+            </div>
+            <img class="sync-mouse" src="img/panel-mouse.svg" alt="AJ139 V2 MC">
+          </div>
+          <div class="sync-detail"><strong dir="ltr">AK820 Max Ultra</strong>
+            <span class="sync-value" dir="ltr"><i id="syncChip"></i><output id="syncHex" for="syncColor"></output></span>
+          </div>
+          <div class="sync-detail"><strong dir="ltr">AJ139 V2 MC</strong><output id="syncMouseMode"></output></div>
+          <div class="muted tiny">Seçilmiş rəng klaviaturanın bütün LED-lərinə tətbiq olunur; siçana rejim göndərilir.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <section class="tab" id="tab-overview">
+      <header class="page-head">
+        <h1>İcmal</h1>
+        <p>Cihaz vəziyyəti və sürətli əməliyyatlar</p>
+      </header>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Cihaz məlumatı</h2>
+          <dl class="kv" id="infoList">
+            <dt>Model</dt><dd id="i-model">—</dd>
+            <dt>VID:PID</dt><dd id="i-vidpid">—</dd>
+            <dt>Firmware</dt><dd id="i-fw">—</dd>
+            <dt>İş rejimi</dt><dd id="i-mode">—</dd>
+            <dt>Batareya</dt><dd id="i-bat">—</dd>
+            <dt>Profil</dt><dd id="i-profile">—</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h2>Profillər</h2>
+          <p class="muted">Cihazın daxili profili (1–4) və diskdə JSON ehtiyat nüsxəsi.</p>
+          <div class="row" id="profileRow">
+            <button class="btn" data-profile="0">Profil 1</button>
+            <button class="btn" data-profile="1">Profil 2</button>
+            <button class="btn" data-profile="2">Profil 3</button>
+            <button class="btn" data-profile="3">Profil 4</button>
+          </div>
+
+          <label class="lbl">JSON ehtiyat nüsxəsi</label>
+          <div class="row">
+            <input type="text" id="profileName" placeholder="profil adı" style="flex:1">
+            <button class="btn" id="btnSaveLocal">Diskə yaz</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <select id="profileFiles" style="flex:1"></select>
+            <button class="btn ghost" id="btnLoadLocal">Yüklə</button>
+            <button class="btn ghost" id="btnDelLocal">Sil</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn ghost small" id="btnOpenProfiles">Qovluğu aç</button>
+            <span class="muted tiny" id="profilesPath" style="margin:0"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Kalibrasiya</h2>
+        <p class="muted">Kalibrasiya zamanı bütün düymələri bir neçə dəfə tam basıb buraxın.</p>
+        <div class="row">
+          <button class="btn primary" id="btnCalOn">Kalibrasiyanı başlat</button>
+          <button class="btn" id="btnCalOff">Dayandır</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- LIGHTING ---------- -->
+    <section class="tab" id="tab-lighting">
+      <header class="page-head">
+        <h1>İşıqlandırma</h1>
+        <p>RGB effekti, rəng, parlaqlıq və sürət</p>
+      </header>
+
+      <div class="card anim-card">
+        <div class="anim-head">
+          <div>
+            <h2>Proqram animasiyaları</h2>
+            <p class="muted" style="margin:0">Bu effektləri klaviatura yox, proqram hesablayır — proqram açıq olduqca işləyir. Gecə rejimi sayəsində heç bir düymə tam qaranlıq qalmır.</p>
+          </div>
+          <span class="anim-state" id="animState">dayanıb</span>
+        </div>
+
+        <div class="anim-grid" id="animList"></div>
+
+        <div class="anim-controls">
+          <div>
+            <label class="lbl">Sürət <b id="vAnimSpeed">3</b></label>
+            <input type="range" id="animSpeed" min="1" max="6" value="3">
+          </div>
+          <div>
+            <label class="lbl">Parlaqlıq <b id="vAnimBright">4</b></label>
+            <input type="range" id="animBright" min="1" max="6" value="4">
+          </div>
+          <div>
+            <label class="lbl">Gecə səviyyəsi <b id="vAnimNight">22</b>%</label>
+            <input type="range" id="animNight" min="5" max="60" value="22">
+          </div>
+          <div class="anim-actions">
+            <label class="check"><input type="checkbox" id="animNightOn" checked> Gecə rejimi</label>
+            <button class="btn primary" id="btnAnimStart">Başlat</button>
+            <button class="btn ghost" id="btnAnimStop">Dayandır</button>
+          </div>
+        </div>
+        <div class="muted tiny" id="animNote">—</div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Effekt</h2>
+          <div class="effects" id="effectList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Parametrlər</h2>
+
+          <label class="lbl">Rəng rejimi</label>
+          <div class="seg" id="colorModeSeg">
+            <button class="seg-btn active" data-cm="0">Tək rəng</button>
+            <button class="seg-btn" data-cm="1">RGB</button>
+          </div>
+          <div class="muted tiny">«Tək rəng» seçildikdə dalğa və digər animasiyalar seçilmiş rəngdə qalır, göy qurşağına keçmir.</div>
+
+          <label class="lbl">Əsas rəng</label>
+          <div class="row">
+            <input type="color" id="ledColor" value="#ff2d55">
+            <div class="swatches" id="swatches"></div>
+          </div>
+
+          <label class="lbl">İkinci rəng</label>
+          <div class="row">
+            <input type="color" id="ledColor2" value="#0a84ff">
+          </div>
+
+          <label class="lbl">Parlaqlıq <b id="vBright">3</b></label>
+          <input type="range" id="brightness" min="1" max="6" value="3">
+
+          <label class="lbl" id="lblSpeed">Sürət <b id="vSpeed">3</b></label>
+          <input type="range" id="speed" min="1" max="6" value="3">
+
+          <label class="lbl" id="lblDir">İstiqamət</label>
+          <select id="direction">
+            <option value="0">Yuxarı</option>
+            <option value="1">Aşağı</option>
+            <option value="2">Sol</option>
+            <option value="3">Sağ</option>
+          </select>
+
+          <div class="row" style="margin-top:18px">
+            <button class="btn primary" id="btnApplyLed">Tətbiq et</button>
+            <button class="btn" id="btnSolidLed">Dəqiq sabit rəng</button>
+            <button class="btn" id="btnNightLed">Gecə rejimi</button>
+            <button class="btn ghost" id="btnReloadLed">Yenilə</button>
+          </div>
+          <div class="muted tiny" id="ledNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- MAGNETIC ---------- -->
+    <section class="tab" id="tab-magnetic">
+      <header class="page-head">
+        <h1>Maqnit açarlar</h1>
+        <p>Basma nöqtəsi (actuation), buraxma nöqtəsi və rapid trigger</p>
+      </header>
+
+      <div class="kb-wrap card">
+        <div class="keyboard" id="keyboard"></div>
+        <div class="kb-hint">Düymə seçin — sağdakı tənzimləmələr həmin düyməyə tətbiq olunacaq</div>
+      </div>
+
+      <div class="card">
+        <h2>Rejimlər</h2>
+        <p class="muted" style="margin-top:0">Bir kliklə bütün maqnit açarların basma nöqtəsini və rapid trigger-ını dəyişir.</p>
+        <div class="modes" id="modeList"></div>
+        <div class="muted tiny" id="modeNow">Cari rejim: —</div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2 id="selTitle">Düymə seçilməyib</h2>
+
+          <label class="lbl">Basma nöqtəsi (actuation) <b id="vTrig">1.50 mm</b></label>
+          <input type="range" id="strokeMm" min="10" max="400" step="5" value="150">
+          <div class="muted tiny">Açarın işə düşdüyü məsafə (0.10 – 4.00 mm)</div>
+
+          <label class="lbl">Rapid trigger — basma həssaslığı <b id="vPress">0.00 mm</b></label>
+          <input type="range" id="pressRT" min="0" max="100" step="1" value="0">
+
+          <label class="lbl">Rapid trigger — buraxma həssaslığı <b id="vRelease">0.00 mm</b></label>
+          <input type="range" id="relRT" min="0" max="100" step="1" value="0">
+          <div class="muted tiny">0 = rapid trigger söndürülüb. Kiçik dəyər = daha həssas.</div>
+
+          <label class="check"><input type="checkbox" id="wholeFast"> Bütün diapazonda rapid trigger</label>
+          <label class="check"><input type="checkbox" id="rampage"> Rampage rejimi</label>
+
+          <label class="lbl">Düymənin təyinatı (remap)</label>
+          <div class="row">
+            <select id="keyAssign" style="flex:1"></select>
+            <button class="btn" id="btnAssignKey">Təyin et</button>
+          </div>
+          <div class="muted tiny">Klaviatura, media və ya siçan funksiyası seçin.</div>
+
+          <div class="row" style="margin-top:16px">
+            <button class="btn primary" id="btnApplyKey">Bu düyməyə tətbiq et</button>
+            <button class="btn" id="btnApplyAll">Hamısına tətbiq et</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Toplu əməliyyatlar</h2>
+          <label class="lbl">Bütün düymələr üçün basma nöqtəsi</label>
+          <input type="range" id="bulkTrig" min="10" max="400" step="5" value="150">
+          <div class="muted tiny" id="bulkTrigTxt">1.50 mm</div>
+
+          <label class="lbl">Bütün düymələr üçün rapid trigger həssaslığı</label>
+          <input type="range" id="bulkRT" min="0" max="100" step="1" value="10">
+          <div class="muted tiny" id="bulkRTTxt">0.10 mm</div>
+
+          <div class="row" style="margin-top:16px">
+            <button class="btn primary" id="btnBulkApply">Bütün düymələrə tətbiq et</button>
+          </div>
+          <div class="muted tiny" style="margin-top:12px">Diqqət: bu, bütün 82 düymənin tənzimlərini dəyişir.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- MACROS ---------- -->
+    <section class="tab" id="tab-macros">
+      <header class="page-head">
+        <h1>Makrolar</h1>
+        <p>Ardıcıl basma/buraxma addımları — klaviatura qoşulu olmalıdır</p>
+      </header>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Makro slotu</h2>
+
+          <label class="lbl">Slot</label>
+          <div class="row">
+            <select id="macroSlot" style="flex:1"></select>
+            <button class="btn small" id="btnMacroNew">Yeni</button>
+            <button class="btn small ghost" id="btnMacroClear">Təmizlə</button>
+          </div>
+
+          <label class="lbl">Ad (yalnız bu proqramda saxlanılır)</label>
+          <input type="text" id="macroName" placeholder="məs. Kopyala-yapışdır">
+
+          <div class="row" style="margin-top:16px">
+            <button class="btn primary" id="btnMacroApply"><span>Cihaza yaz</span> · Experimental</button>
+            <button class="btn ghost" id="btnMacroRead">Cihazdan oxu</button>
+          </div>
+          <div class="muted tiny">Makro yazma protokolu vendor proqramından çıxarılıb, lakin real klaviaturada hələ yoxlanmayıb.</div>
+        </div>
+
+        <div class="card">
+          <h2>Addımlar <span class="muted tiny" id="macroCount"></span></h2>
+
+          <div class="macro-steps" id="macroSteps"></div>
+
+          <div class="row" style="margin-top:14px">
+            <button class="btn" id="btnMacroAdd">Addım əlavə et</button>
+          </div>
+
+          <label class="lbl">Mətni avtomatik addımlara çevir</label>
+          <div class="row">
+            <input type="text" id="macroText" placeholder="məs. salam" style="flex:1">
+            <button class="btn" id="btnMacroFromText">Əlavə et</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- MOUSE ---------- -->
+    <section class="tab" id="tab-mouse">
+      <header class="page-head">
+        <h1>Siçan — AJ139 V2 MC</h1>
+        <p>DPI pillələri, hesabat tezliyi, qaldırma hündürlüyü və düymələrin təyini</p>
+      </header>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Cihaz məlumatı</h2>
+          <dl class="kv">
+            <dt>Model</dt><dd>AJAZZ AJ139 V2 MC</dd>
+            <dt>VID:PID</dt><dd>0xA8A5:0x2255</dd>
+            <dt>Versiya</dt><dd id="m-version">—</dd>
+            <dt>Batareya</dt><dd id="m-bat">—</dd>
+            <dt>Aktiv DPI</dt><dd id="m-activeDpi">—</dd>
+            <dt>Bağlantı</dt><dd id="m-link">2.4G</dd>
+          </dl>
+          <div class="row" style="margin-top:16px">
+            <button class="btn primary" id="btnMouseConnect">Qoş</button>
+            <button class="btn ghost" id="btnMouseReload">Yenilə</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Sensor</h2>
+
+          <label class="lbl">Hesabat tezliyi (polling)</label>
+          <select id="m-reportRate">
+            <option value="0">125 Hz</option>
+            <option value="1">250 Hz</option>
+            <option value="2">500 Hz</option>
+            <option value="3">1000 Hz</option>
+          </select>
+
+          <label class="lbl">Qaldırma hündürlüyü (LOD)</label>
+          <select id="m-lod">
+            <option value="1">1 mm</option>
+            <option value="2">2 mm</option>
+          </select>
+
+          <div class="muted tiny">LOD siçanı səthdən qaldırdıqda sensorun izləməni dayandırdığı hündürlükdür.</div>
+
+          <div class="row" style="margin-top:18px">
+            <button class="btn primary" id="btnApplySensor">Tətbiq et</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>DPI pillələri</h2>
+        <p class="muted" style="margin-top:0">Aktiv pillə siçanın altındakı DPI düyməsi ilə dəyişdirilir.</p>
+        <div class="dpi-list" id="dpiList"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" id="btnApplyDpi">Tətbiq et</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>İşıqlandırma</h2>
+        <p class="muted" style="margin-top:0">Siçanın LED işığı — yalnız rejim dəyişir.</p>
+        <div class="modes" id="msLightModes"></div>
+
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" id="btnMsLightApply">Tətbiq et</button>
+          <button class="btn ghost" id="btnMsLightOff">Söndür</button>
+        </div>
+        <div class="note-box" id="msLightNote">
+          <b>Niyə rəng seçmək yoxdur?</b> AJ139 V2 MC yalnız sönük, sabit və nəfəs rejimlərini dəstəkləyir. Rəng dəyişmir.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Düymələrin təyini</h2>
+        <div class="btnmap" id="mouseKeys"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" id="btnApplyMouseKeys">Tətbiq et</button>
+          <button class="btn ghost" id="btnResetMouseKeys">Susmaya qaytar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="tab" id="tab-settings">
+      <header class="page-head">
+        <h1>Parametrlər</h1>
+        <p>Hesabat tezliyi, yuxu rejimi, sabitlik</p>
+      </header>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Ümumi</h2>
+
+          <label class="lbl">Hesabat tezliyi (polling)</label>
+          <select id="reportRate">
+            <option value="0">1000 Hz</option>
+            <option value="1">4000 Hz</option>
+            <option value="2">8000 Hz</option>
+          </select>
+
+          <label class="lbl">Yuxu rejimi (dəqiqə)</label>
+          <input type="number" id="sleepTime" min="0" max="60" value="10">
+
+          <label class="lbl">Düymə gecikməsi</label>
+          <input type="number" id="keyDelay" min="0" max="10" value="0">
+
+          <label class="check"><input type="checkbox" id="stability"> Sabitlik rejimi</label>
+          <label class="check"><input type="checkbox" id="autoCalib"> Avtomatik kalibrasiya</label>
+
+          <div class="row" style="margin-top:16px">
+            <button class="btn primary" id="btnApplySettings">Tətbiq et</button>
+            <button class="btn ghost" id="btnReloadSettings">Yenilə</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ölü zona</h2>
+          <label class="lbl">Üst ölü zona <b id="vTop">0.00</b></label>
+          <input type="range" id="topDz" min="0" max="100" value="0">
+          <label class="lbl">Alt ölü zona <b id="vBot">0.00</b></label>
+          <input type="range" id="botDz" min="0" max="100" value="0">
+          <div class="muted tiny">Ölü zona basmanın başlanğıc/sonunda kiçik dəyişiklikləri filtr edir.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- TEST ---------- -->
+    <section class="tab" id="tab-test">
+      <header class="page-head">
+        <h1>Test</h1>
+        <p>Canlı ADC və basma dərinliyi (magnetik sensor)</p>
+      </header>
+
+      <div class="card">
+        <div class="row">
+          <button class="btn primary" id="btnLiveStart">Canlı izləməni başlat</button>
+          <button class="btn" id="btnLiveStop">Dayandır</button>
+        </div>
+        <div class="grid three" id="liveList" style="margin-top:18px"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="hub.js"></script>
+<script src="translations.js"></script>
+<script src="language.js"></script>
+</body>
+</html>
+
+
+
